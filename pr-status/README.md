@@ -1,0 +1,19 @@
+# pr-status
+
+Above the composer (`transcript.bottom`, order 90), outside the scrolling transcript, whenever the session's project is in the `projects` setting (`inProjects`; an empty list means every project) and the session has PRs (its `pr` annotations, `pickPrs`: every PR that is the session's own work, open ones first, merged or closed ones after, the highest number first; with none, one open PR it only mentioned), draws the same card for each PR, one under the other. A merged or closed PR gets no pill, its state being in the number's icon, and a **Delete branch** button while its head branch still exists on GitHub.
+
+The card (`PrCard`): the PR's number (opens it on GitHub) and title; a click on the title folds the card to that line, which then carries the pills (`useFolded`, per PR in `localStorage`). Until the user folds or unfolds it, an open or draft PR's card is unfolded and a merged or closed one's folded; folded, the latter keeps its **Delete branch** button on that line. Unfolded: for an open or draft PR, a Checks row, the rows of the `pr-status.review` slot, an Approvals row, and a Merge row when the merge waits on something; for a merged or closed PR, only the Approvals row, its state being in the number's icon; then the buttons. The card is flat under both values of the `window.surface` setting. It folds and unfolds with a transition (`Fold`), and folds by itself once an action is under way; the folded line then says what runs ("Merging…", "Fixing CI…"). Its rows scroll past 35% of the window height, so the buttons stay visible.
+
+`pr-status.review` (declared in `src/slots.ts`) gets `{ sessionId, projectPath, url, Row, onAction }` for the card's PR; a contribution calls `onAction` once an action of its row went through, which folds the card; a contribution draws its rows with `Row` (`label`, children, an optional `detail` across the card's width). `copilot-review` (order 100) and `coderabbit-review` (110) draw there.
+
+The state comes from the `pr` annotation the github plugin keeps up to date (`checks`, `checkCounts`, `review`, `merge`), drawn with `prStatusPills`: this plugin does not poll.
+
+The Approvals row (`PrApprovals`) lists each reviewer whose latest review approves (green pill, the login alone) or requests changes (red pill, "requested changes"), from `pr-status.approvals` (`gh pr view --json latestReviews`), or "None". It reads them again when the annotation's `review` or `activityAt` changes.
+
+- **Fix CI failure** (checks failing): the server reads the failing checks (`pr-status.failedChecks`, from `gh pr view --json statusCheckRollup`) and sends the `ciPrompt` setting to the agent, `{checks}` being one line per check with its run URL.
+- **Fix merge conflicts** (`merge: "conflict"`): sends the `conflictsPrompt` setting.
+- Once asked, a fix button spins and stays disabled while the agent runs, then offers the fix "again" if the problem is still there (`useAsked`, per PR in `localStorage`, forgotten when the problem is gone).
+- **Squash and merge / Merge / Rebase and merge** (open, `merge: "ready"`, no check failing or running): one button per method the repository allows (`pr-status.mergeMethods`, read once per repository per window), the first one primary. A dialog confirms, then the server runs `gh pr merge <url> --<method>` and the UI asks `github.refresh` so the annotation moves to merged.
+- **Delete branch** (merged or closed, head branch still on GitHub): `pr-status.headBranch` reads the head branch and whether it exists (null for a PR from a fork, which gets no button); the button runs `pr-status.deleteBranch`, which deletes the branch on GitHub without a dialog, as GitHub's own button does, and leaves local branches and worktrees alone.
+
+gh runs as the account the github plugin assigns to the project (`github.projectAccount`, then `gh auth token --user`), else as gh's active account (`src/gh.ts`).

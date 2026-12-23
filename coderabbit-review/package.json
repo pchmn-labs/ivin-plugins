@@ -1,0 +1,37 @@
+{
+  "name": "ivin-plugin-coderabbit-review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "@ivin/plugin-api": "^0"
+  },
+  "ivin": {
+    "id": "coderabbit-review",
+    "name": "CodeRabbit review",
+    "icon": "github",
+    "server": "src/server.ts",
+    "ui": "src/ui.tsx",
+    "permissions": {
+      "methods": ["github.query"]
+    },
+    "settings": {
+      "projects": {
+        "type": "list",
+        "itemName": "project",
+        "title": "Projects",
+        "description": "CodeRabbit's review only shows in sessions of these projects (the project folder, or a folder above it). Empty: every project.",
+        "items": {
+          "path": { "type": "string", "title": "Project folder" }
+        },
+        "default": []
+      },
+      "fixPrompt": {
+        "type": "string",
+        "default": "Treat CodeRabbit's unresolved review threads on the PR {url}, and the findings its latest review lists in its body.",
+        "title": "\"Treat findings\" message",
+        "description": "Sent to the agent by the \"Treat findings\" button. {url} is replaced by the PR URL."
+      }
+    }
+  }
+}

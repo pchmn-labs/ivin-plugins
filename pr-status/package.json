@@ -1,0 +1,51 @@
+{
+  "name": "ivin-plugin-pr-status",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "@ivin/plugin-api": "^0"
+  },
+  "ivin": {
+    "id": "pr-status",
+    "name": "PR status",
+    "icon": "github",
+    "server": "src/server.ts",
+    "ui": "src/ui.tsx",
+    "permissions": {
+      "exec": [
+        "gh"
+      ]
+    },
+    "slots": [
+      "pr-status.review"
+    ],
+    "settings": {
+      "projects": {
+        "type": "list",
+        "itemName": "project",
+        "title": "Projects",
+        "description": "The PR status only shows in sessions of these projects (the project folder, or a folder above it). Empty: every project.",
+        "items": {
+          "path": {
+            "type": "string",
+            "title": "Project folder"
+          }
+        },
+        "default": []
+      },
+      "ciPrompt": {
+        "type": "string",
+        "default": "The CI of the PR {url} fails:\n{checks}\nFix it.",
+        "title": "\"Fix CI failure\" message",
+        "description": "Sent to the agent by the \"Fix CI failure\" button. {url} is replaced by the PR URL, {checks} by one line per failing check with its run URL."
+      },
+      "conflictsPrompt": {
+        "type": "string",
+        "default": "Resolve the merge conflicts of the PR {url}.",
+        "title": "\"Fix merge conflicts\" message",
+        "description": "Sent to the agent by the \"Fix merge conflicts\" button. {url} is replaced by the PR URL."
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "ivin-plugin-macroscope-review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "@ivin/plugin-api": "^0"
+  },
+  "ivin": {
+    "id": "macroscope-review",
+    "name": "Macroscope review",
+    "icon": "github",
+    "server": "src/server.ts",
+    "ui": "src/ui.tsx",
+    "permissions": {
+      "methods": ["github.query"]
+    },
+    "settings": {
+      "projects": {
+        "type": "list",
+        "itemName": "project",
+        "title": "Projects",
+        "description": "Macroscope's review only shows in sessions of these projects (the project folder, or a folder above it). Empty: every project.",
+        "items": {
+          "path": { "type": "string", "title": "Project folder" }
+        },
+        "default": []
+      },
+      "fixPrompt": {
+        "type": "string",
+        "default": "Treat Macroscope's unresolved review threads on the PR {url}: fix the ones that are valid, answer and resolve the others.",
+        "title": "\"Treat findings\" message",
+        "description": "Sent to the agent by the \"Treat findings\" button. {url} is replaced by the PR URL."
+      }
+    }
+  }
+}

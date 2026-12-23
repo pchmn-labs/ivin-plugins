@@ -1,0 +1,45 @@
+{
+  "name": "ivin-plugin-copilot-review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "@ivin/plugin-api": "^0"
+  },
+  "ivin": {
+    "id": "copilot-review",
+    "name": "Copilot review",
+    "icon": "github",
+    "server": "src/server.ts",
+    "ui": "src/ui.tsx",
+    "permissions": {
+      "exec": [
+        "gh"
+      ],
+      "methods": [
+        "github.query"
+      ]
+    },
+    "settings": {
+      "projects": {
+        "type": "list",
+        "itemName": "project",
+        "title": "Projects",
+        "description": "The button only shows in sessions of these projects (the project folder, or a folder above it). Empty: every project.",
+        "items": {
+          "path": {
+            "type": "string",
+            "title": "Project folder"
+          }
+        },
+        "default": []
+      },
+      "fixPrompt": {
+        "type": "string",
+        "default": "Copilot reviewed the PR {url}. Fetch its unresolved review comments, fix the ones that are valid, tell me why you dismiss the others, then summarize what you changed.",
+        "title": "\"Address feedback\" message",
+        "description": "Sent to the agent by the \"Address feedback\" button. {url} is replaced by the PR URL."
+      }
+    }
+  }
+}
