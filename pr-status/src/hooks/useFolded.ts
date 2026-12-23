@@ -12,16 +12,15 @@ const read = (): Record<string, boolean> => {
   }
 }
 
-// `byDefault` holds until the user folds or unfolds the card.
-export function useFolded(url: string, byDefault: boolean): readonly [boolean, (next: boolean) => void] {
+export function useFolded(url: string): readonly [boolean, (next: boolean) => void] {
   const [chosen, setChosen] = useState(() => read()[url])
-  const folded = chosen ?? byDefault
+  const folded = chosen ?? true
   const setFolded = (next: boolean) => {
     setChosen(next)
     try {
       localStorage.setItem(KEY, JSON.stringify({ ...read(), [url]: next }))
     } catch {
-      // Without storage, the card is back to its default after a relaunch.
+      // Without storage, the card is folded again after a relaunch.
     }
   }
   return [folded, setFolded] as const

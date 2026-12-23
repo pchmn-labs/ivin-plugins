@@ -14,7 +14,7 @@ export function PrCard(props: { readonly sessionId: string; readonly projectPath
   const { sessionId, projectPath, pr } = props
   const [titleRef, cut] = useIsCut<HTMLSpanElement>()
   const ended = pr.data.state === "merged" || pr.data.state === "closed"
-  const [folded, setFolded] = useFolded(pr.data.url, ended)
+  const [folded, setFolded] = useFolded(pr.data.url)
   const toggle = () => setFolded(!folded)
   const cardRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
