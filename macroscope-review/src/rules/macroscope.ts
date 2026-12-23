@@ -29,7 +29,9 @@ export const parseSeverity = (body: string): Severity | null => {
   return SEVERITIES.find((name) => name.toLowerCase() === level?.toLowerCase()) ?? null
 }
 
-const plain = (markdown: string): string => markdown.replace(/`([^`]*)`/g, "$1").replace(/\*\*([^*]*)\*\*/g, "$1").replace(/\s+/g, " ").trim()
+// Keeps `code` as it is, asterisks included.
+const withoutBold = (markdown: string): string =>
+  markdown.replace(/(`[^`]*`)|\*\*([^*]*)\*\*/g, (_, code?: string, bold?: string) => code ?? bold ?? "").replace(/\s+/g, " ").trim()
 
 // The first sentence of the paragraph under the severity line. A period inside `code` does not end it.
 export const parseTitle = (body: string): string | null => {
@@ -39,7 +41,7 @@ export const parseTitle = (body: string): string | null => {
     .map((text) => text.trim())
     .find((text, at) => at > 0 && text !== "" && !text.startsWith("```") && !text.startsWith("<"))
   if (paragraph === undefined) return null
-  return plain(/^(?:`[^`]*`|[^`])*?[.!?](?=\s|$)/.exec(paragraph)?.[0] ?? paragraph)
+  return withoutBold(/^(?:`[^`]*`|[^`])*?[.!?](?=\s|$)/.exec(paragraph)?.[0] ?? paragraph)
 }
 
 export const parseVerdict = (body: string): string | null => /\*\*Verdict:\*\*\s*(.+)/.exec(body)?.[1]?.trim() ?? null

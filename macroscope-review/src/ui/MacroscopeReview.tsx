@@ -5,6 +5,7 @@ import type { MacroscopeStatus } from "../rules/macroscope.ts"
 import { inProjects } from "../rules/inProjects.ts"
 import { fillPrompt } from "../rules/prompt.ts"
 import { markTreated, untreated } from "../rules/treated.ts"
+import { InlineCode } from "./InlineCode.tsx"
 import { MacroscopeThreads } from "./MacroscopeThreads.tsx"
 
 const DEFAULT_FIX_PROMPT = "Treat Macroscope's unresolved review threads on the PR {url}: fix the ones that are valid, answer and resolve the others."
@@ -45,7 +46,7 @@ export function MacroscopeReview({ sessionId, projectPath, url, Row, onAction }:
     >
       <Stack direction="row" gap={2} align="center" wrap>
         <Text size="sm" tone={error ? "danger" : "muted"} shimmer={!error && (status === null || status.reviewing)}>
-          Macroscope · {error ?? describe(status, threadUrls.length > 0 && !canFix)}
+          Macroscope · {error ?? <InlineCode text={describe(status, threadUrls.length > 0 && !canFix)} />}
         </Text>
         {canFix && (
           <Button variant="secondary" size="sm" icon="wrench" onClick={fix}>

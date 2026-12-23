@@ -4,6 +4,7 @@ import { useFolded } from "../hooks/useFolded.ts"
 import { useIsCut } from "../hooks/useIsCut.ts"
 import { usePrActions } from "../hooks/usePrActions.tsx"
 import { Fold } from "./Fold.tsx"
+import { InlineCode } from "./InlineCode.tsx"
 import { PrApprovals } from "./PrApprovals.tsx"
 import { PrNumber } from "./PrNumber.tsx"
 import { PrPills } from "./PrPills.tsx"
@@ -34,7 +35,7 @@ export function PrCard(props: { readonly sessionId: string; readonly projectPath
         <PrNumber pr={pr} number={number} />
         <button ref={toggleRef} className="pr-status-toggle" aria-expanded={!folded} onClick={toggle}>
           <span ref={titleRef} className={`pr-status-title${cut ? " cut" : ""}`}>
-            {pr.data.title}
+            <InlineCode text={pr.data.title ?? ""} />
           </span>
           {folded && summary.length > 0 && <PrPills pills={summary} />}
         </button>

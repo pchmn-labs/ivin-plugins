@@ -68,6 +68,7 @@ const SEVERITIES: ReadonlyArray<Severity> = ["Critical", "Major", "Minor", "Triv
 
 const plain = (html: string): string =>
   html
+    .replace(/<\/?code>/g, "`")
     .replace(/<[^>]+>/g, "")
     .replace(/&amp;/g, "&")
     .replace(/&apos;|&#39;/g, "'")
@@ -95,7 +96,7 @@ export const parseReviewBody = (body: string, reviewUrl: string): ReadonlyArray<
     const where = /<code>([^<]+)<\/code>, lines[^\n]*/.exec(item)
     const severity = SEVERITIES.find((name) => where?.[0].includes(`<strong>${name}</strong>`)) ?? null
     // A security finding puts its category first, in bold too: the title is the bold line that ends a sentence.
-    const title = [...item.matchAll(/<strong>([^<]+)<\/strong><\/div>/g)].map(([, text = ""]) => plain(text)).find((text) => /[.!?]$/.test(text))
+    const title = [...item.matchAll(/<strong>((?:[^<]|<\/?code>)+)<\/strong><\/div>/g)].map(([, text = ""]) => plain(text)).find((text) => /[.!?]$/.test(text))
     return [{ title: title ?? "Review comment", severity, path: where?.[1] ?? null, url: `${reviewUrl}#cr-${id}` }]
   })
   return [...architecture, ...listed]

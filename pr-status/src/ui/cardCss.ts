@@ -11,6 +11,7 @@ export const CARD_CSS = `
   background: color-mix(in srgb, var(--iv-bg-raised) 50%, transparent);
 }
 .pr-status-card button:not(:disabled) { cursor: pointer; }
+.pr-status-card code { padding: 1px var(--iv-space-1); border-radius: var(--iv-radius-sm); background: var(--iv-bg-active); font-family: var(--iv-font-mono); font-size: 0.92em; }
 .pr-status-head { display: flex; align-items: center; gap: var(--iv-space-2); padding: var(--iv-space-2) var(--iv-space-3); min-height: 44px; }
 .pr-status-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--iv-duration-base) var(--iv-ease-out), opacity var(--iv-duration-base) var(--iv-ease-out); }
 .pr-status-fold[data-open=true] { grid-template-rows: 1fr; opacity: 1; }
