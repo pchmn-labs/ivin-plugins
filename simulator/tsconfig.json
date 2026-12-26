@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "types": [],
+    "paths": {
+      "@ivin/plugin-api/*": [
+        "/Applications/ivin.app/Contents/Resources/plugin-tools/plugin-types/plugin-api/src/*.ts"
+      ],
+      "react": [
+        "/Applications/ivin.app/Contents/Resources/plugin-tools/plugin-types/modules/@types/react"
+      ],
+      "react/jsx-runtime": [
+        "/Applications/ivin.app/Contents/Resources/plugin-tools/plugin-types/modules/@types/react/jsx-runtime"
+      ],
+      "react-dom": [
+        "/Applications/ivin.app/Contents/Resources/plugin-tools/plugin-types/modules/@types/react-dom"
+      ],
+      "*": [
+        "/Applications/ivin.app/Contents/Resources/plugin-tools/plugin-types/modules/*",
+        "/Applications/ivin.app/Contents/Resources/plugin-tools/plugin-types/modules/@types/*"
+      ]
+    },
+    "resolveJsonModule": true
+  },
+  "include": [
+    "src"
+  ]
+}

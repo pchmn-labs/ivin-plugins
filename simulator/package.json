@@ -1,0 +1,34 @@
+{
+  "name": "ivin-plugin-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "@ivin/plugin-api": "^0"
+  },
+  "ivin": {
+    "id": "simulator",
+    "name": "Simulator",
+    "description": "Shows and controls iOS simulators and Android emulators beside the chat.",
+    "icon": "app-window",
+    "server": "src/server.ts",
+    "ui": "src/ui.tsx",
+    "views": {
+      "devices": {
+        "title": "Simulator",
+        "icon": "app-window",
+        "placements": [
+          "subView",
+          "dialog"
+        ],
+        "defaultPlacement": "subView"
+      }
+    },
+    "permissions": {
+      "exec": [
+        "node",
+        "npm"
+      ]
+    }
+  }
+}
